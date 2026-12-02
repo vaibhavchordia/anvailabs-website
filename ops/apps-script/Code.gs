@@ -6,9 +6,9 @@
  * Project Settings > Script properties: SHARED_SECRET = the same value as the Worker secret LEAD_WEBHOOK_SECRET.
  * The web app URL goes into the Worker secret LEAD_WEBHOOK_URL.
  *
- * The Worker posts {secret, type: 'lead' | 'subscriber', data}. Leads get a row and an email to sales@; sign-ups get a row.
+ * The Worker posts {secret, type: 'lead' | 'subscriber', data}. Leads get a row and an email to sales@ and vaibhav@; sign-ups get a row.
  */
-const ALERT_TO = 'sales@anvailabs.com';
+const ALERT_TO = 'sales@anvailabs.com,vaibhav@anvailabs.com';   // comma-separated
 const NEED = { demo: 'Demo request', partner: 'Partner request', studio: 'Studio call', other: 'Enquiry' };
 
 function doPost(e) {
