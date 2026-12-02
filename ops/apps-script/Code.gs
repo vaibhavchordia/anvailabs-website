@@ -7,6 +7,8 @@
  * The web app URL goes into the Worker secret LEAD_WEBHOOK_URL.
  *
  * The Worker posts {secret, type: 'lead' | 'subscriber', data}. Leads get a row and an email to sales@ and vaibhav@; sign-ups get a row.
+ *
+ * @OnlyCurrentDoc  (the script can open this sheet only, not the rest of the Drive)
  */
 const ALERT_TO = 'sales@anvailabs.com,vaibhav@anvailabs.com';   // comma-separated
 const NEED = { demo: 'Demo request', partner: 'Partner request', studio: 'Studio call', other: 'Enquiry' };
