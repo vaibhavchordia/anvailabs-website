@@ -25,6 +25,11 @@
   "vars": { "CHAT_MODEL": "claude-haiku-5-5" },
   // Weekly clean-up of assistant logs older than 12 months
   "triggers": { "crons": ["17 3 * * 1"] },
-  "observability": { "enabled": true }
-  // Go-live: routes for anvailabs.com and www.anvailabs.com are added in a separate change (see README, "Going live").
+  "observability": { "enabled": true },
+  // Live on the domain. DNS stays as it is (proxied); these routes send web requests to this Worker.
+  // Email (MX) and verification (TXT) records are not affected. Rollback: see README, "Going live and rolling back".
+  "routes": [
+    { "pattern": "anvailabs.com/*", "zone_name": "anvailabs.com" },
+    { "pattern": "www.anvailabs.com/*", "zone_name": "anvailabs.com" }
+  ]
 }

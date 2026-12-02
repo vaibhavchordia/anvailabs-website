@@ -66,7 +66,13 @@ The Worker first runs on its workers.dev address only. Going live is one reviewe
 ]
 ```
 
-The routes take over web requests for the domain. The existing DNS records stay as they are, and **email (MX) and verification (TXT) records are never touched**. To roll back fully, revert that change: requests go back to the old host.
+The routes take over web requests for the domain. The existing DNS records stay as they are, and **email (MX) and verification (TXT) records are never touched**.
+
+Rolling back:
+- **Fastest (seconds):** Cloudflare dashboard → Workers & Pages → anvailabs-website → Settings → Domains & Routes → delete the two routes. Requests go straight back to the old host.
+- **Then** revert the go-live pull request on GitHub, so the next deploy doesn't add the routes again.
+
+Copies of the site on workers.dev and preview links send `X-Robots-Tag: noindex`, so only anvailabs.com is indexed.
 
 ## Expo and demand data
 
