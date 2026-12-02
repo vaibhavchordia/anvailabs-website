@@ -1,0 +1,30 @@
+// Cloudflare Worker config for anvailabs.com
+// Static site in ./public; the Worker runs first on every request (redirects, security headers, /api/*).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anvailabs-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "anvailabs-website",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Fallback model for Ask Anvai when no ANTHROPIC_API_KEY secret is set
+  "ai": { "binding": "AI" },
+  "vars": { "CHAT_MODEL": "claude-haiku-5-5" },
+  // Weekly clean-up of assistant logs older than 12 months
+  "triggers": { "crons": ["17 3 * * 1"] },
+  "observability": { "enabled": true }
+  // Go-live: routes for anvailabs.com and www.anvailabs.com are added in a separate change (see README, "Going live").
+}

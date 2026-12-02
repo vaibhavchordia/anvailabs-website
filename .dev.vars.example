@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local development (never commit .dev.vars)
+DEV=true
+MOCK_CHAT=1
+HASH_SALT=local-dev
+# ANTHROPIC_API_KEY=...        # set to test the real assistant locally

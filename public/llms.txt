@@ -1,0 +1,18 @@
+# AnvaiLabs
+
+> AnvaiLabs Private Limited builds Anvai, a Physical AI platform for robot cells, with vision built in. Plan cells in simulation, deploy them with little or no code, and see every cell in one view. Founded in 2025 in Noida, India. AnvaiLabs is a software partner: it does not sell or install hardware, and reaches factories through system integrators and robot makers.
+
+## Products
+
+- [Anvai Studio](https://anvailabs.com/studio): plan and simulate robot cells before they are built. Lay out the cell, load CAD and robot description files, check robot paths, reach and collisions, and get a cycle time estimate before hardware is bought. Runs in the cloud. Today the AnvaiLabs team plans the cell with each customer during onboarding; access for the customer's own team is available on request.
+- [Anvai Factory OS](https://anvailabs.com/factory-os): deploy robot cells with little or no code. Describe the job in plain words, the assistant plans the workflow, and it runs on real robots. Vision is built in (calibration, detection, inspection), plus bin picking and an API with connections to other software. Safety stays on each robot's own controller. Licensed software that runs on a computer at the factory or in the customer's own cloud; the licence is scoped to each requirement.
+- [Anvai Analytics](https://anvailabs.com/analytics): one view of every robot cell. Live alerts the moment a cell slips (cycle time, errors, stops), inspection pass and fail rates, robot temperature and load where the robot shares them, dashboards and reports. Alerts on the dashboard, and by email, SMS, WhatsApp or API. Works with or without Factory OS. Runs on site or in the cloud.
+
+## Partners
+
+- [Partners](https://anvailabs.com/partners): two tracks, system integrators and technology partners (robot, camera and gripper makers, and compute and simulation platforms). Nothing formal to join. Partners get a demo, support through commissioning and a listing on the partners page; AnvaiLabs connects technology partners' hardware to Factory OS. Partners are supported wherever they are.
+
+## Company and contact
+
+- [About us](https://anvailabs.com/about)
+- [Contact](https://anvailabs.com/contact): sales@anvailabs.com, +91 73033 41414 (phone and WhatsApp). D-349, Sector 63, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301, India.

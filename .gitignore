@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.log
+.DS_Store
+# preview build output (claude.ai artifact) is not part of the live site
+site/*.html
+!site/src.html
+site/sitemap.xml
+site/robots.txt

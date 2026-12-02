@@ -1,0 +1,16 @@
+{
+  "name": "anvailabs-website",
+  "private": true,
+  "description": "anvailabs.com: static site + Cloudflare Worker (forms, Ask Anvai assistant)",
+  "scripts": {
+    "build": "cd site && python3 build.py",
+    "preview-build": "cd site && TARGET=preview python3 build.py",
+    "dev": "wrangler dev --config wrangler.local.jsonc",
+    "db:local": "wrangler d1 migrations apply DB --local --config wrangler.local.jsonc",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
