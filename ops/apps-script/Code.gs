@@ -6,9 +6,11 @@
  * Project Settings > Script properties: SHARED_SECRET = the same value as the Worker secret LEAD_WEBHOOK_SECRET.
  * The web app URL goes into the Worker secret LEAD_WEBHOOK_URL.
  *
- * The Worker posts {secret, type: 'lead' | 'subscriber', data}. Leads get a row and an email to sales@; sign-ups get a row.
+ * The Worker posts {secret, type: 'lead' | 'subscriber', data}. Leads get a row and an email to sales@ and vaibhav@; sign-ups get a row.
+ *
+ * @OnlyCurrentDoc  (the script can open this sheet only, not the rest of the Drive)
  */
-const ALERT_TO = 'sales@anvailabs.com';
+const ALERT_TO = 'sales@anvailabs.com,vaibhav@anvailabs.com';   // comma-separated
 const NEED = { demo: 'Demo request', partner: 'Partner request', studio: 'Studio call', other: 'Enquiry' };
 
 function doPost(e) {
@@ -16,6 +18,17 @@ function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false }); }
   if (!secret || !b || b.secret !== secret) return out_({ ok: false });
+  handle_(b);
+  return out_({ ok: true });
+}
+
+// Run once from the editor (choose testAlert, press Run): approves the permissions and sends a test alert.
+function testAlert() {
+  handle_({ type: 'lead', data: { need: 'demo', name: 'Test alert', company: 'AnvaiLabs (test)', email: 'sales@anvailabs.com',
+    job: 'Sent from the script editor to check alerts work. Safe to delete this row.', src: 'test', id: 'test' } });
+}
+
+function handle_(b) {
   const d = b.data || {};
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
@@ -35,7 +48,6 @@ function doPost(e) {
   } else if (b.type === 'subscriber') {
     sheet_(ss, 'Subscribers', ['Signed up (IST)', 'Email', 'Page', 'Source']).appendRow([now_(), d.email, d.page, d.src].map(safe_));
   }
-  return out_({ ok: true });
 }
 
 function sheet_(ss, name, headers) {
