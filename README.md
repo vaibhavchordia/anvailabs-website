@@ -37,8 +37,8 @@ The claude.ai preview of the site is built from the same source with `npm run pr
 
 ## One-time Cloudflare setup
 
-1. **Database:** `npx wrangler d1 create anvailabs-website --location apac`, put the `database_id` into `wrangler.jsonc` and `wrangler.local.jsonc`, then `npm run db:remote`.
-2. **Spam check (Turnstile):** Dashboard > Turnstile > Add widget, hostnames `anvailabs.com` and the workers.dev preview host, mode Managed. Put the site key in the build (`TURNSTILE_SITEKEY=... npm run build`) and the secret in the Worker (`npx wrangler secret put TURNSTILE_SECRET`).
+1. **Database:** done. `anvailabs-website` (Asia Pacific), tables created from migrations/0001_init.sql.
+2. **Spam check (Turnstile):** widget "anvailabs.com forms" (Managed). The site key is built into the pages; the secret key goes in the Worker secret `TURNSTILE_SECRET`. Add the workers.dev preview host to the widget to test forms there.
 3. **Traffic:** Dashboard > Web Analytics > Add a site > anvailabs.com. Use automatic setup, or put the token in the build (`WA_TOKEN=... npm run build`). Not both, or visits count twice.
 4. **Secrets** (`npx wrangler secret put NAME`):
 

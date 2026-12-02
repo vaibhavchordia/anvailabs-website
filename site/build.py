@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TARGET = os.environ.get('TARGET', 'prod')        # prod = live site (../public); preview = claude.ai artifact (this folder)
 PROD = TARGET == 'prod'
 OUT = os.path.join(HERE, '..', 'public') if PROD else HERE
-SITEKEY = os.environ.get('TURNSTILE_SITEKEY', '1x00000000000000000000AA')   # Cloudflare's always-pass test key until the real one is set
+SITEKEY = os.environ.get('TURNSTILE_SITEKEY', '0x4AAAAAAGcb9SphWR9Q1d7C')   # Turnstile site key (public); widget "anvailabs.com forms"
 WA_TOKEN = os.environ.get('WA_TOKEN', '')        # Cloudflare Web Analytics token (empty = no beacon)
 CHAT = os.environ.get('CHAT', '0') == '1'        # Ask Anvai widget: off for launch, on in a later release
 SRC = open(os.path.join(HERE, 'src.html')).read()

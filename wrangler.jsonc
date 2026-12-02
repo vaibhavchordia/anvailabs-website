@@ -16,7 +16,7 @@
     {
       "binding": "DB",
       "database_name": "anvailabs-website",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "87d713d9-0c99-417a-b677-64081bb954f8",
       "migrations_dir": "migrations"
     }
   ],
