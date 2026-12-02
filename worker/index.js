@@ -84,7 +84,10 @@ async function api(request, env, ctx, url) {
       email: str(b.email, 200).toLowerCase(), phone: str(b.phone, 40), country: str(b.country, 60), role: str(b.role, 80),
       job: str(b.job, 500), heard: str(b.heard, 60), src: str(b.src, 60), page: str(b.page, 80),
     };
-    if (!d.need || !d.name || !d.company || !EMAIL.test(d.email)) return json({ ok: false, error: 'fields' }, 400);
+    if (!d.need || !d.name || !d.company || !EMAIL.test(d.email)) {
+      console.warn('contact rejected: fields', ['need', 'name', 'company'].filter(k => !d[k]).concat(EMAIL.test(d.email) ? [] : ['email']).join(','));
+      return json({ ok: false, error: 'fields' }, 400);
+    }
     if (!(await turnstileOk(b.token, request, env))) return json({ ok: false, error: 'verify' }, 400);
     if (await recentCount(env, 'leads', ipH, 60) >= 8) return json({ ok: false, error: 'limit' }, 429);
 
@@ -176,8 +179,11 @@ async function askModel(env, msgs) {
 
 // ---------------------------------------------------------------- helpers
 async function turnstileOk(token, request, env) {
-  if (!env.TURNSTILE_SECRET) return env.DEV === 'true';           // only skipped in local development
-  if (!token) return false;
+  if (!env.TURNSTILE_SECRET) {                                     // only skipped in local development
+    if (env.DEV !== 'true') console.error('turnstile: TURNSTILE_SECRET is not set');
+    return env.DEV === 'true';
+  }
+  if (!token) { console.warn('turnstile: browser sent no token'); return false; }
   const fd = new FormData();
   fd.append('secret', env.TURNSTILE_SECRET);
   fd.append('response', String(token).slice(0, 2048));
@@ -185,6 +191,8 @@ async function turnstileOk(token, request, env) {
   if (ip) fd.append('remoteip', ip);
   const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: fd });
   const j = await r.json().catch(() => ({}));
+  // log why a check failed (never the token or the secret), so failures can be fixed from the Workers logs
+  if (!j.success) console.warn('turnstile: rejected', JSON.stringify({ status: r.status, codes: j['error-codes'] || [], hostname: j.hostname || '', action: j.action || '' }));
   return !!j.success;
 }
 
