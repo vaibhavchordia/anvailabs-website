@@ -47,13 +47,13 @@ export default {
 
     if (url.pathname.startsWith('/api/')) {
       try {
-        return secure(await api(request, env, ctx, url), url.pathname);
+        return secure(await api(request, env, ctx, url), url.pathname, url.hostname);
       } catch (e) {
         console.error('api error', url.pathname, e && e.stack || e);
-        return secure(json({ ok: false, error: 'server' }, 500), url.pathname);
+        return secure(json({ ok: false, error: 'server' }, 500), url.pathname, url.hostname);
       }
     }
-    return secure(await env.ASSETS.fetch(request), url.pathname);
+    return secure(await env.ASSETS.fetch(request), url.pathname, url.hostname);
   },
 
   // Weekly clean-up: assistant questions are kept for 12 months (see the privacy page)
@@ -243,9 +243,11 @@ function json(obj, status = 200) {
   });
 }
 
-function secure(res, path) {
+function secure(res, path, host) {
   const r = new Response(res.body, res);
   const h = r.headers;
+  // Only anvailabs.com should appear in search results, not the workers.dev or preview copies
+  if (host !== SITE) h.set('X-Robots-Tag', 'noindex');
   h.set('X-Content-Type-Options', 'nosniff');
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
