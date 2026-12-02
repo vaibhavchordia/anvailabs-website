@@ -8,6 +8,7 @@ PROD = TARGET == 'prod'
 OUT = os.path.join(HERE, '..', 'public') if PROD else HERE
 SITEKEY = os.environ.get('TURNSTILE_SITEKEY', '1x00000000000000000000AA')   # Cloudflare's always-pass test key until the real one is set
 WA_TOKEN = os.environ.get('WA_TOKEN', '')        # Cloudflare Web Analytics token (empty = no beacon)
+CHAT = os.environ.get('CHAT', '0') == '1'        # Ask Anvai widget: off for launch, on in a later release
 SRC = open(os.path.join(HERE, 'src.html')).read()
 BASE = 'https://anvailabs.com'
 TODAY = datetime.date.today().isoformat()
@@ -175,7 +176,11 @@ def body_for(p):
             b = b[:i0] + '<h3>Updates by email</h3><p>If you sign up for updates, we use your email address only to send news about our products, releases and case studies.</p>\n    ' + b[i1:]
             i0 = b.index('<h3>What we collect</h3>'); i1 = b.index('<h3>Contact</h3>')
             upd = b[b.index('<h3>Updates by email</h3>'):b.index('<h3>How long we keep it</h3>')]
-            b = b[:i0] + PRIVACY_LIVE.replace('<h3>Measuring visits</h3>', upd + '<h3>Measuring visits</h3>') + '\n    ' + b[i1:]
+            priv = PRIVACY_LIVE
+            if not CHAT:
+                priv = re.sub(r'<h3>Questions to our assistant</h3><p>.*?</p>\s*', '', priv, flags=re.S)
+                priv = priv.replace('(Cloudflare), our email (Google), and the assistant\'s AI model,', '(Cloudflare) and our email (Google),').replace(' Assistant questions are kept for up to 12 months.', '')
+            b = b[:i0] + priv.replace('<h3>Measuring visits</h3>', upd + '<h3>Measuring visits</h3>') + '\n    ' + b[i1:]
             b = re.sub(r'<p class="note">Updated [^<]*</p>', f'<p class="note">Updated {datetime.date.today():%-d %B %Y}.</p>', b)
     if p == 'contact' and PROD:
         b = b.replace('<button class="btn pri" type="submit" style="justify-self:start;min-width:160px">Send</button>',
@@ -211,7 +216,7 @@ else:
 def TAIL(p):
     if not PROD:
         return ''
-    t = '<script src="/assets/chat.js" defer></script>'
+    t = '<script src="/assets/chat.js" defer></script>' if CHAT else ''
     if p == 'contact':
         t = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' + t
     if WA_TOKEN:
