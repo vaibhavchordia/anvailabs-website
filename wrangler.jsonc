@@ -26,6 +26,24 @@
   // Weekly clean-up of assistant logs older than 12 months
   "triggers": { "crons": ["17 3 * * 1"] },
   "observability": { "enabled": true },
+  // The live site is served on anvailabs.com only; the production workers.dev address stays off.
+  "workers_dev": false,
+  // Each pull request gets its own Preview link (Workers Builds runs `npx wrangler preview`).
+  "preview_urls": true,
+  // Previews never touch production: own database, no secrets copied, so no lead emails are sent.
+  // DEV=true skips the human check in previews only (there is no Turnstile secret there).
+  "previews": {
+    "vars": { "CHAT_MODEL": "claude-haiku-5-5", "DEV": "true" },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "anvailabs-website-preview",
+        "database_id": "edbd049a-02ef-4efa-952d-27cb5ca61047",
+        "migrations_dir": "migrations"
+      }
+    ],
+    "ai": { "binding": "AI" }
+  },
   // Live on the domain. DNS stays as it is (proxied); these routes send web requests to this Worker.
   // Email (MX) and verification (TXT) records are not affected. Rollback: see README, "Going live and rolling back".
   "routes": [
