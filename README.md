@@ -74,6 +74,16 @@ Rolling back:
 
 Copies of the site on workers.dev and preview links send `X-Robots-Tag: noindex`, so only anvailabs.com is indexed.
 
+## Preview links (every pull request)
+
+Each pull request gets its own Preview: Workers Builds runs `npx wrangler preview` and posts the link on the pull request. Previews are kept apart from the live site:
+
+- They use the **anvailabs-website-preview** database, never the live one.
+- No secrets are copied, so they **never send lead emails** and the human check is skipped (`DEV=true` in `previews.vars`).
+- Every Preview page sends `X-Robots-Tag: noindex`.
+
+When a migration is added, apply it to the preview database as well as production.
+
 ## Expo and demand data
 
 `ops/queries.sql` has ready-made reports: what people ask for, who they are, whether the expo worked, the jobs they want automated, and what they ask the assistant. Leads also arrive in Gmail and in the Google Sheet.
