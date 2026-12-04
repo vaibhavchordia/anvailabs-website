@@ -46,6 +46,15 @@ css = css.replace('@media(prefers-reduced-motion:reduce)', r'''
 @media(prefers-reduced-motion:reduce)''', 1)
 
 head_fonts = SRC[SRC.index('<link rel="preconnect" href="https://fonts.googleapis.com">'): SRC.index('<style>')]
+if PROD:
+    # Fonts served from our own domain: no render-blocking request to Google, nothing shared with a third party
+    head_fonts = '<link rel="preload" href="/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>\n'
+    css = ('@font-face{font-family:"Archivo";src:url(/fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;'
+           'font-stretch:62% 125%;font-style:normal;font-display:swap}\n'
+           '@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono-400.woff2) format("woff2");'
+           'font-weight:400;font-style:normal;font-display:swap}\n'
+           '@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono-500.woff2) format("woff2");'
+           'font-weight:500;font-style:normal;font-display:swap}\n') + css
 favicon = re.search(r'<link rel="icon"[^>]+>', SRC).group(0)
 sprite = SRC[SRC.index('<svg width="0" height="0"'): SRC.index('<header class="top">')]
 header = SRC[SRC.index('<header class="top">'): SRC.index('</header>') + 9]
@@ -172,12 +181,39 @@ def jsonld(p):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1).replace('<', '\\u003c')
 
 
+# ---------------------------------------------------------------- cross-links between pages
+TRIO = {
+    'studio': ('i-cube', 'Plan · Anvai Studio', 'Simulate before you build.'),
+    'factory-os': ('i-grid', 'Deploy · Anvai Factory OS', 'Many robots. One platform.'),
+    'analytics': ('i-pulse', 'Measure · Anvai Analytics', 'Every cell. One view.'),
+    'partners': ('i-net', 'Partners', 'For system integrators and technology partners.'),
+}
+NEXT = {
+    'studio': ['factory-os', 'analytics', 'partners'],
+    'factory-os': ['studio', 'analytics', 'partners'],
+    'analytics': ['factory-os', 'studio', 'partners'],
+    'partners': ['studio', 'factory-os', 'analytics'],
+    'about': ['studio', 'factory-os', 'analytics'],
+}
+
+
+def trio_html(p):
+    kick = 'The platform' if p in ('partners', 'about') else 'Also on the platform'
+    items = ''.join(f'<a href="{link(k)}"><span class="ic"><svg><use href="#{TRIO[k][0]}"/></svg></span>'
+                    f'<span><b>{TRIO[k][1]}</b><small>{TRIO[k][2]}</small></span></a>' for k in NEXT[p])
+    return ('  <section class="band tight"><div class="wrap"><div class="kicker">' + kick + '</div>'
+            '<div class="trio">' + items + '</div></div></section>\n\n')
+
+
 # ---------------------------------------------------------------- page bodies
 def body_for(p):
     b = mains[p]
     if p in FAQ:
         i = b.rindex('  <section class="band tight">')
         b = b[:i] + faq_html(*FAQ[p]) + b[i:]
+    if p in NEXT:
+        i = b.rindex('  <section class="band tight">')
+        b = b[:i] + trio_html(p) + b[i:]
     if p == 'privacy':
         b = b.replace('<h3>Who sees it</h3>', '''<h3>Updates by email</h3><p>If you sign up for updates, we use your email address only to send news about our products, releases and case studies. Every email lets you unsubscribe.</p>
     <h3>Measuring visits</h3><p>We use an analytics service to see how the site is used, such as which pages are viewed and which buttons are clicked, so we can improve it.</p>
@@ -259,6 +295,10 @@ PRIVACY_LIVE = '''<h3>What we collect</h3><p>When you fill in the contact form w
 
 
 
+HERO_PRELOAD = ('<link rel="preload" href="/img/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">\n'
+                if PROD else '')
+
+
 def page(p):
     title, desc = META[p]
     og_img, og_alt = OG.get(p, OG['home'])
@@ -291,7 +331,7 @@ def page(p):
 <meta name="twitter:image" content="{BASE}/img/{og_img}">
 <meta name="twitter:image:alt" content="{html.escape(og_alt)}">
 {HEAD_EXTRA}
-{head_fonts}
+{head_fonts}{HERO_PRELOAD if p == 'home' else ''}
 <script type="application/ld+json">
 {jsonld(p)}
 </script>

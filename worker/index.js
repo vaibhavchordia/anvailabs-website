@@ -19,8 +19,8 @@ const LEGACY = {
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data:",
   "media-src 'self'",
   "connect-src 'self' https://cloudflareinsights.com https://challenges.cloudflare.com",
@@ -254,8 +254,10 @@ function secure(res, path, host) {
   h.set('Strict-Transport-Security', 'max-age=31536000');
   h.set('X-Frame-Options', 'DENY');
   if ((h.get('content-type') || '').includes('text/html')) h.set('Content-Security-Policy', CSP);
-  if (/^\/(img|assets)\//.test(path) || /\.(ico|png|svg|webp|jpg|mp4)$/.test(path)) {
-    h.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  if (path.startsWith('/fonts/')) {
+    h.set('Cache-Control', 'public, max-age=31536000, immutable');                    // font files never change; rename to update
+  } else if (/^\/(img|assets)\//.test(path) || /\.(ico|png|svg|webp|jpg|mp4)$/.test(path)) {
+    h.set('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=604800'); // 30 days
   }
   return r;
 }
