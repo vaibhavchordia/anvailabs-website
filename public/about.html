@@ -27,9 +27,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
 {
@@ -101,7 +99,10 @@
  ]
 }
 </script>
-<style>
+<style>@font-face{font-family:"Archivo";src:url(/fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
 /* VOICE  occasion: a product company's website, confident and exact, never loud
    IDEA   the product's own control room: a live cell viewport with readouts, and one route Plan > Deploy > Measure
    PICTURE the rendered cell running inside a framed viewport with HUD readouts; product screens as evidence below
@@ -554,6 +555,8 @@ h1.sw .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wup
       <div class="card"><h3>Wherever you are</h3><p>We work with partners wherever they are.</p></div>
     </div>
   </div></section>
+
+  <section class="band tight"><div class="wrap"><div class="kicker">The platform</div><div class="trio"><a href="/studio"><span class="ic"><svg><use href="#i-cube"/></svg></span><span><b>Plan · Anvai Studio</b><small>Simulate before you build.</small></span></a><a href="/factory-os"><span class="ic"><svg><use href="#i-grid"/></svg></span><span><b>Deploy · Anvai Factory OS</b><small>Many robots. One platform.</small></span></a><a href="/analytics"><span class="ic"><svg><use href="#i-pulse"/></svg></span><span><b>Measure · Anvai Analytics</b><small>Every cell. One view.</small></span></a></div></div></section>
 
   <section class="band tight"><div class="wrap grid2">
     <div class="card"><div class="kicker" style="margin:0">Company</div><h3>AnvaiLabs Private Limited</h3><p>Founded 2025 · Noida, India</p><p>CIN U62013UP2025PTC238331</p><p>D-349, Sector 63, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301, India</p></div>
