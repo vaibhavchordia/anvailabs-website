@@ -16,3 +16,7 @@
 
 - [About us](https://anvailabs.com/about)
 - [Contact](https://anvailabs.com/contact): sales@anvailabs.com, +91 73033 41414 (phone and WhatsApp). D-349, Sector 63, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301, India.
+
+## Not to be confused with
+
+AnvaiLabs Private Limited (anvailabs.com) makes software for robot cells only. It is a separate organisation from the "anvai-labs" open-source projects on GitHub and npm, such as Sandhi (`@anvailabs/sandhi`), AgentBrowser, Victor and ProximaDB. AnvaiLabs does not publish those projects and has no npm packages.
