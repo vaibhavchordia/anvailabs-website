@@ -73,17 +73,17 @@ def relink(s):
 META = {
     'home': ("AnvaiLabs | Physical AI platform for robot cells",
              "Physical AI platform for robot cells, with vision built in. Plan in simulation, deploy with little or no code, and measure every cell in one view."),
-    'factory-os': ("Anvai Factory OS | Deploy robot cells with little or no code",
-                   "Deploy robot cells with little or no code. Plan workflows in plain words, add vision and run on real robots, on your site or in your cloud."),
-    'analytics': ("Anvai Analytics | Every robot cell in one view",
-                  "Live alerts the moment a cell slips: cycle time, errors, stops. Inspection results in the same view, on your site or in the cloud."),
-    'studio': ("Anvai Studio | Plan and simulate robot cells",
-               "Plan the cell, bring in your models and simulate the job before you build. Get a cycle time estimate before you buy hardware."),
-    'partners': ("Become a partner | AnvaiLabs",
+    'factory-os': ("Robot programming with little or no code | Anvai Factory OS",
+                   "Deploy robot cells with little or no code. Describe the job in plain words, add machine vision and bin picking, and run on real robots."),
+    'analytics': ("Robot cell monitoring and alerts | Anvai Analytics",
+                  "Monitor every robot cell in one view. Live alerts on cycle time, errors and stops, inspection pass and fail rates, on site or in the cloud."),
+    'studio': ("Robot cell simulation software | Anvai Studio",
+               "Simulate a robot cell before you build it. Load CAD and robot files, check paths, reach and collisions, and get a cycle time estimate."),
+    'partners': ("Partner program for robot system integrators | AnvaiLabs",
                  "For system integrators and technology partners: deploy robot cells faster on Anvai Factory OS, with our team's support through commissioning."),
-    'about': ("About us | AnvaiLabs",
+    'about': ("About AnvaiLabs | Robot cell software from Noida, India",
               "AnvaiLabs builds Anvai, a Physical AI platform for robot cells, with vision built in. Founded in 2025 in Noida, India."),
-    'contact': ("Contact | AnvaiLabs",
+    'contact': ("Contact AnvaiLabs | Book a robot cell demo",
                 "Book a demo, become a partner or ask about Anvai Studio. Email sales@anvailabs.com or call +91 73033 41414."),
     'privacy': ("Privacy | AnvaiLabs", "How AnvaiLabs uses the details you share through this website."),
 }
@@ -137,7 +137,9 @@ ORG = {"@type": "Organization", "@id": BASE + "/#org", "name": "AnvaiLabs", "leg
        "email": "sales@anvailabs.com", "telephone": "+91-73033-41414",
        "address": {"@type": "PostalAddress", "streetAddress": "D-349, Sector 63", "addressLocality": "Noida",
                    "addressRegion": "Uttar Pradesh", "postalCode": "201301", "addressCountry": "IN"},
-       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "sales@anvailabs.com", "telephone": "+91-73033-41414"}}
+       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "sales@anvailabs.com", "telephone": "+91-73033-41414"},
+       "knowsAbout": ["Physical AI", "Robot cell simulation", "Robot programming", "Machine vision for robots", "Bin picking",
+                      "Robot cell monitoring"]}
 PRODUCTS = {
     'factory-os': ("Anvai Factory OS", "Deploys robot cells with little or no code: workflows planned from plain-language instructions, vision built in (calibration, detection, inspection), bin picking, and an API to connect other software. Runs on site or in the customer's cloud."),
     'analytics': ("Anvai Analytics", "One view of every robot cell, with live alerts on cycle time, errors and stops, inspection results, dashboards and reports. Works with or without Anvai Factory OS; runs on site or in the cloud."),
