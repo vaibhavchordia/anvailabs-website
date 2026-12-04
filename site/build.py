@@ -146,6 +146,8 @@ ORG = {"@type": "Organization", "@id": BASE + "/#org", "name": "AnvaiLabs", "leg
        "address": {"@type": "PostalAddress", "streetAddress": "D-349, Sector 63", "addressLocality": "Noida",
                    "addressRegion": "Uttar Pradesh", "postalCode": "201301", "addressCountry": "IN"},
        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "sales@anvailabs.com", "telephone": "+91-73033-41414"},
+       "description": "AnvaiLabs Private Limited builds Anvai, a Physical AI platform for robot cells, with vision built in: Anvai Studio, Anvai Factory OS and Anvai Analytics.",
+       "disambiguatingDescription": "Robot cell software company in Noida, India. Not the anvai-labs open-source projects on GitHub and npm (Sandhi, AgentBrowser, Victor).",
        "knowsAbout": ["Physical AI", "Robot cell simulation", "Robot programming", "Machine vision for robots", "Bin picking",
                       "Robot cell monitoring"]}
 PRODUCTS = {
