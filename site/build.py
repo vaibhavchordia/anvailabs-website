@@ -88,6 +88,14 @@ META = {
     'privacy': ("Privacy | AnvaiLabs", "How AnvaiLabs uses the details you share through this website."),
 }
 
+# Share images (WhatsApp, LinkedIn, X previews). Product cards are made by site/og.py.
+OG = {
+    'home': ('og.jpg', 'AnvaiLabs: Plan, deploy and measure robot cells on one platform. Vision built in.'),
+    'studio': ('og-studio.jpg', 'Anvai Studio, robot cell simulation: Simulate before you build.'),
+    'factory-os': ('og-factory-os.jpg', 'Anvai Factory OS, robot cell deployment: Many robots. One platform.'),
+    'analytics': ('og-analytics.jpg', 'Anvai Analytics, robot cell monitoring: Every cell. One view.'),
+}
+
 FAQ = {
     'factory-os': ("light", [
         ("Where does Factory OS run?", "On a computer at your factory or in your own cloud, whichever you need."),
@@ -148,7 +156,8 @@ PRODUCTS = {
 
 
 def jsonld(p):
-    graph = [ORG, {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "AnvaiLabs", "publisher": {"@id": BASE + "/#org"}},
+    graph = [ORG, {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "AnvaiLabs", "alternateName": ["Anvai Labs", "Anvai"],
+              "publisher": {"@id": BASE + "/#org"}},
              {"@type": "WebPage", "url": BASE + PATH[p], "name": META[p][0], "description": META[p][1], "isPartOf": {"@id": BASE + "/#site"}}]
     if p in PRODUCTS:
         n, d = PRODUCTS[p]
@@ -208,6 +217,7 @@ JS = open(os.path.join(HERE, 'site.js')).read()
 # ---------------------------------------------------------------- live-site pieces (TARGET=prod)
 if PROD:
     HEAD_EXTRA = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+                  '<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">\n'
                   '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
     LIVE_FLAG = 'window.ANVAI_LIVE = true;\n'
 else:
@@ -248,6 +258,7 @@ PRIVACY_LIVE = '''<h3>What we collect</h3><p>When you fill in the contact form w
 
 def page(p):
     title, desc = META[p]
+    og_img, og_alt = OG.get(p, OG['home'])
     hdr = relink(header)
     hdr = re.sub(rf'(<nav class="nav"[^>]*>.*?)href="{link(p)}"', rf'\1href="{link(p)}" aria-current="page"', hdr, count=1, flags=re.S)
     canon = BASE + PATH[p]
@@ -265,8 +276,17 @@ def page(p):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{BASE}/img/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{BASE}/img/{og_img}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{BASE}/img/{og_img}">
+<meta name="twitter:image:alt" content="{html.escape(og_alt)}">
 {HEAD_EXTRA}
 {head_fonts}
 <script type="application/ld+json">
