@@ -547,7 +547,7 @@ h1.sw .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wup
       <form class="sub" id="sub" novalidate><label for="s-email">Get updates on new releases and case studies.</label><div><input id="s-email" type="email" placeholder="name@company.com" autocomplete="email" inputmode="email"><button class="btn pri" type="submit">Subscribe</button></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="sub-msg" id="submsg" role="status"></p></form></div>
     <div><h4>Products</h4><a href="/studio">Anvai Studio</a><a href="/factory-os">Anvai Factory OS</a><a href="/analytics">Anvai Analytics</a></div>
     <div><h4>Company</h4><a href="/partners">Partners</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></div>
-    <div><h4>Contact</h4><a href="mailto:sales@anvailabs.com">sales@anvailabs.com</a><a href="tel:+917303341414">+91 73033 41414</a><p class="muted" style="font-size:14px;margin-top:6px">Noida, India</p></div>
+    <div><h4>Contact</h4><a href="mailto:sales@anvailabs.com">sales@anvailabs.com</a><a href="tel:+917303341414">+91 73033 41414</a><a href="https://wa.me/917303341414?text=Hi%20AnvaiLabs%2C%20I%20found%20you%20on%20anvailabs.com" target="_blank" rel="noopener">WhatsApp</a><p class="muted" style="font-size:14px;margin-top:6px">Noida, India</p></div>
   </div>
   <div class="fbot"><span>© 2026 AnvaiLabs Private Limited · <span style="white-space:nowrap">CIN U62013UP2025PTC238331</span></span><span>Made in Noida, India</span></div>
 </div></footer>
@@ -808,6 +808,36 @@ function srcTag() {
   } catch (_) { return ''; }
 }
 srcTag();
+
+/* clicks on phone, email, WhatsApp and demo buttons, and one 'land' per visit, counted on our own server without cookies */
+function track(name, target, ref) {
+  if (!window.ANVAI_LIVE) return;
+  try {
+    const body = JSON.stringify({ name, target: target || '', page: location.pathname, src: srcTag(), ref: ref || '' });
+    if (!(navigator.sendBeacon && navigator.sendBeacon('/api/event', body)))
+      fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+  } catch (_) {}
+}
+try {
+  if (!sessionStorage.getItem('anvai_land')) {
+    sessionStorage.setItem('anvai_land', '1');
+    let ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) {}
+    track('land', '', ref === location.hostname ? '' : ref);
+  }
+} catch (_) {}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  const h = a.getAttribute('href'), where = a.closest('footer') ? 'footer' : 'page';
+  const t = (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50);
+  if (h.startsWith('tel:')) track('call', where);
+  else if (h.startsWith('mailto:')) track('email', where);
+  else if (h.includes('wa.me/')) track('whatsapp', where);
+  else if (a.classList.contains('btn') && h.startsWith('/contact')) track('cta', (h.split('#')[1] || 'contact') + ': ' + t);
+}, true);
+const cform = $('#cf');
+if (cform) cform.addEventListener('focusin', () => track('form_start', location.hash.slice(1)), { once: true });
 
 /* footer: email updates */
 const sub = $('#sub');

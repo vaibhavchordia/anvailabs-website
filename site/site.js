@@ -253,6 +253,36 @@ function srcTag() {
 }
 srcTag();
 
+/* clicks on phone, email, WhatsApp and demo buttons, and one 'land' per visit, counted on our own server without cookies */
+function track(name, target, ref) {
+  if (!window.ANVAI_LIVE) return;
+  try {
+    const body = JSON.stringify({ name, target: target || '', page: location.pathname, src: srcTag(), ref: ref || '' });
+    if (!(navigator.sendBeacon && navigator.sendBeacon('/api/event', body)))
+      fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+  } catch (_) {}
+}
+try {
+  if (!sessionStorage.getItem('anvai_land')) {
+    sessionStorage.setItem('anvai_land', '1');
+    let ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) {}
+    track('land', '', ref === location.hostname ? '' : ref);
+  }
+} catch (_) {}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  const h = a.getAttribute('href'), where = a.closest('footer') ? 'footer' : 'page';
+  const t = (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50);
+  if (h.startsWith('tel:')) track('call', where);
+  else if (h.startsWith('mailto:')) track('email', where);
+  else if (h.includes('wa.me/')) track('whatsapp', where);
+  else if (a.classList.contains('btn') && h.startsWith('/contact')) track('cta', (h.split('#')[1] || 'contact') + ': ' + t);
+}, true);
+const cform = $('#cf');
+if (cform) cform.addEventListener('focusin', () => track('form_start', location.hash.slice(1)), { once: true });
+
 /* footer: email updates */
 const sub = $('#sub');
 if (sub) sub.addEventListener('submit', e => {
