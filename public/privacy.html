@@ -535,12 +535,12 @@ h1.sw .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wup
 <main>
   <section class="hero"><div class="wrap prose">
     <div class="kicker">Privacy</div><h1>Privacy notice</h1>
-    <p class="note">Updated 4 December 2026.</p>
+    <p class="note">Updated 8 December 2026.</p>
     <p>AnvaiLabs Private Limited runs this website. This notice explains what we collect when you contact us and how we use it.</p>
     <h3>What we collect</h3><p>When you fill in the contact form we receive your name, company, email, and anything else you choose to give: phone, country, the kind of company you are, what you need, your use case and how you heard about us. If you sign up for updates, we receive your email address.</p>
     <h3>Why we use it</h3><p>To reply to you, arrange a demo or a call, scope what you need, and send updates you asked for. We don't sell your details.</p>
     <h3>Updates by email</h3><p>If you sign up for updates, we use your email address only to send news about our products, releases and case studies.</p>
-    <h3>Measuring visits</h3><p>We count visits with Cloudflare Web Analytics, which doesn't use cookies or build profiles of visitors. To stop spam, our forms use Cloudflare Turnstile, which checks that a person, not a bot, is sending the form.</p>
+    <h3>Measuring visits</h3><p>We count visits with Cloudflare Web Analytics, which doesn't use cookies or build profiles of visitors. Our own server also counts clicks on our phone, email, WhatsApp and demo buttons, and each page you open, with the page, the site you came from, your device type and your rough location (city), again without cookies; your browser remembers where you arrived from only until you close the tab. It keeps a one-way code made from your network address that changes every day, to stop abuse, and deletes these counts after 12 months. To stop spam, our forms use Cloudflare Turnstile, which checks that a person, not a bot, is sending the form.</p>
     <h3>Who sees it</h3><p>Our team, and the service providers that run this website and its database (Cloudflare) and our email (Google), only to run those services.</p>
     <h3>How long we keep it</h3><p>As long as we need it to work with you, or until you ask us to delete it.</p>
     <h3>Your choices</h3><p>Write to sales@anvailabs.com to see, correct or delete what we hold about you, or to stop updates. Every update email also lets you unsubscribe.</p>
@@ -554,7 +554,7 @@ h1.sw .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wup
       <form class="sub" id="sub" novalidate><label for="s-email">Get updates on new releases and case studies.</label><div><input id="s-email" type="email" placeholder="name@company.com" autocomplete="email" inputmode="email"><button class="btn pri" type="submit">Subscribe</button></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="sub-msg" id="submsg" role="status"></p></form></div>
     <div><h4>Products</h4><a href="/studio">Anvai Studio</a><a href="/factory-os">Anvai Factory OS</a><a href="/analytics">Anvai Analytics</a></div>
     <div><h4>Company</h4><a href="/partners">Partners</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></div>
-    <div><h4>Contact</h4><a href="mailto:sales@anvailabs.com">sales@anvailabs.com</a><a href="tel:+917303341414">+91 73033 41414</a><p class="muted" style="font-size:14px;margin-top:6px">Noida, India</p></div>
+    <div><h4>Contact</h4><a href="mailto:sales@anvailabs.com">sales@anvailabs.com</a><a href="tel:+917303341414">+91 73033 41414</a><a href="https://wa.me/917303341414?text=Hi%20AnvaiLabs%2C%20I%20found%20you%20on%20anvailabs.com" target="_blank" rel="noopener">WhatsApp</a><p class="muted" style="font-size:14px;margin-top:6px">Noida, India</p></div>
   </div>
   <div class="fbot"><span>© 2026 AnvaiLabs Private Limited · <span style="white-space:nowrap">CIN U62013UP2025PTC238331</span></span><span>Made in Noida, India</span></div>
 </div></footer>
@@ -815,6 +815,37 @@ function srcTag() {
   } catch (_) { return ''; }
 }
 srcTag();
+
+/* clicks on phone, email, WhatsApp and demo buttons, and one 'land' per visit, counted on our own server without cookies */
+function track(name, target, ref) {
+  if (!window.ANVAI_LIVE) return;
+  try {
+    const body = JSON.stringify({ name, target: target || '', page: location.pathname, src: srcTag(), ref: ref || '' });
+    if (!(navigator.sendBeacon && navigator.sendBeacon('/api/event', body)))
+      fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+  } catch (_) {}
+}
+try {
+  if (!sessionStorage.getItem('anvai_land')) {
+    sessionStorage.setItem('anvai_land', '1');
+    let ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) {}
+    track('land', '', ref === location.hostname ? '' : ref);
+  }
+} catch (_) {}
+track('view');
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  const h = a.getAttribute('href'), where = a.closest('footer') ? 'footer' : 'page';
+  const t = (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50);
+  if (h.startsWith('tel:')) track('call', where);
+  else if (h.startsWith('mailto:')) track('email', where);
+  else if (h.includes('wa.me/')) track('whatsapp', where);
+  else if (a.classList.contains('btn') && h.startsWith('/contact')) track('cta', (h.split('#')[1] || 'contact') + ': ' + t);
+}, true);
+const cform = $('#cf');
+if (cform) cform.addEventListener('focusin', () => track('form_start', location.hash.slice(1)), { once: true });
 
 /* footer: email updates */
 const sub = $('#sub');

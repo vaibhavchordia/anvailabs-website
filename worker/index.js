@@ -2,6 +2,7 @@
 // Serves the static site from /public, adds security headers and redirects,
 // stores form submissions in D1, and answers the Ask Anvai assistant.
 import { SYSTEM_PROMPT } from './facts.js';
+import EVENTS_SQL from '../migrations/0002_events.sql';   // bundled as text; used to create the table if it is missing
 
 const SITE = 'anvailabs.com';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -15,6 +16,10 @@ const LEGACY = {
   '/images/logo_1.png': '/img/logo.png',
   '/images/logo_2.png': '/img/logo.png',
 };
+
+// Short links for printed and shared material: anvailabs.com/expo -> /?src=expo (302, so they can be changed later)
+const SHORT = { '/expo': 'expo' };
+const EVENTS = ['land', 'view', 'call', 'email', 'whatsapp', 'cta', 'form_start'];
 
 const CSP = [
   "default-src 'self'",
@@ -44,6 +49,8 @@ export default {
     }
     if (LEGACY[url.pathname]) return Response.redirect(url.origin + LEGACY[url.pathname], 301);
     if (url.pathname.startsWith('/images/')) return Response.redirect(url.origin + '/', 301);
+    const short = SHORT[url.pathname.toLowerCase().replace(/\/+$/, '')];
+    if (short) return Response.redirect(url.origin + '/?src=' + short, 302);
 
     if (url.pathname.startsWith('/api/')) {
       try {
@@ -56,9 +63,13 @@ export default {
     return secure(await env.ASSETS.fetch(request), url.pathname, url.hostname);
   },
 
-  // Weekly clean-up: assistant questions are kept for 12 months (see the privacy page)
+  // Weekly clean-up: assistant questions and click counts are kept for 12 months (see the privacy page)
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(env.DB.prepare("DELETE FROM chat_logs WHERE created_at < datetime('now', '-365 days')").run());
+    ctx.waitUntil(env.DB.batch([
+      ...eventsTable(env),
+      env.DB.prepare("DELETE FROM chat_logs WHERE created_at < datetime('now', '-365 days')"),
+      env.DB.prepare("DELETE FROM events WHERE created_at < datetime('now', '-365 days')"),
+    ]));
   },
 };
 
@@ -110,6 +121,30 @@ async function api(request, env, ctx, url) {
       'INSERT OR IGNORE INTO subscribers (email, page, src, ip_hash) VALUES (?, ?, ?, ?)'
     ).bind(email, str(b.page, 80), str(b.src, 60), ipH).run();
     if (r.meta && r.meta.changes) ctx.waitUntil(notify(env, 'subscriber', { email, page: str(b.page, 80), src: str(b.src, 60) }));
+    return json({ ok: true });
+  }
+
+  // Clicks on phone, email, WhatsApp and demo buttons, and one 'land' per visit (no cookies)
+  if (path === '/api/event') {
+    const name = EVENTS.includes(b.name) ? b.name : '';
+    if (!name) return json({ ok: false, error: 'bad' }, 400);
+    const dayH = await ipHash(request, env, new Date().toISOString().slice(0, 10));
+    const ua = request.headers.get('User-Agent') || '';
+    const log = async () => {
+      if (await recentCount(env, 'events', dayH, 10) >= 300) return;   // drop floods quietly; high because expo Wi-Fi and mobile networks share addresses
+      await env.DB.prepare(
+        'INSERT INTO events (name, target, page, src, referrer, device, geo_country, geo_city, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+      ).bind(name, str(b.target, 80), str(b.page, 80), str(b.src, 60), str(b.ref, 80),
+        /Mobi|Android|iPhone|iPad/i.test(ua) ? 'mobile' : 'desktop', cf.country || '', cf.city || '', dayH).run();
+    };
+    try {
+      await log();
+    } catch (e) {
+      if (!/no such table/i.test(String(e && e.message))) throw e;
+      await env.DB.batch(eventsTable(env));                             // first event after deploy: create the table (migration 0002)
+      console.warn('events table created from migration 0002');
+      await log();
+    }
     return json({ ok: true });
   }
 
@@ -210,15 +245,20 @@ async function notify(env, type, data) {
   }
 }
 
+// Statements from migrations/0002_events.sql (all CREATE ... IF NOT EXISTS, so safe to run again)
+function eventsTable(env) {
+  return EVENTS_SQL.replace(/--[^\n]*/g, '').split(';').map(q => q.trim()).filter(Boolean).map(q => env.DB.prepare(q));
+}
+
 async function recentCount(env, table, ipH, minutes) {
   const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ip_hash = ? AND created_at > datetime('now', ?)`)
     .bind(ipH, `-${minutes} minutes`).first();
   return row ? row.n : 0;
 }
 
-async function ipHash(request, env) {
+async function ipHash(request, env, day = '') {
   const ip = request.headers.get('CF-Connecting-IP') || 'local';
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|' + (env.HASH_SALT || 'anvailabs')));
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|' + (env.HASH_SALT || 'anvailabs') + day));
   return [...new Uint8Array(digest)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
 }
 
