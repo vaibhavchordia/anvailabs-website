@@ -35,7 +35,7 @@ SELECT
   SUM(question LIKE '%partner%' OR question LIKE '%integrat%') AS partners
 FROM chat_logs;
 
--- 9. Expo days: visits and clicks per day (land = start of a visit)
+-- 9. Expo days: visits and clicks per day (land = start of a visit, view = a page opened)
 SELECT date(created_at) AS day, name, COUNT(*) AS n FROM events
 WHERE created_at >= '2026-12-09' GROUP BY 1, 2 ORDER BY day, n DESC;
 
@@ -58,3 +58,19 @@ SELECT
   (SELECT COUNT(*) FROM events WHERE name = 'form_start') AS form_starts,
   (SELECT COUNT(*) FROM leads) AS leads,
   (SELECT COUNT(*) FROM events WHERE name IN ('call', 'whatsapp', 'email')) AS direct_contact_clicks;
+
+-- 14. SCOREBOARD per day (India time): visits, QR scans, form fills, email sign-ups
+--     qr_expo_tag  = scans of the anvailabs.com/expo QR (exact)
+--     phone_direct = phone visits with no referring site: old untagged QR scans + people typing the address (estimate)
+SELECT e.day,
+  SUM(e.name = 'land') AS visits,
+  SUM(e.name = 'land' AND e.src = 'expo') AS qr_expo_tag,
+  SUM(e.name = 'land' AND e.src = '' AND e.referrer = '' AND e.device = 'mobile') AS phone_direct,
+  (SELECT COUNT(*) FROM leads l WHERE date(l.created_at, '+330 minutes') = e.day) AS form_fills,
+  (SELECT COUNT(*) FROM subscribers s WHERE date(s.created_at, '+330 minutes') = e.day) AS email_signups
+FROM (SELECT date(created_at, '+330 minutes') AS day, name, src, referrer, device FROM events) e
+GROUP BY e.day ORDER BY e.day DESC;
+
+-- 15. Page views per page per day (India time)
+SELECT date(created_at, '+330 minutes') AS day, page, COUNT(*) AS views
+FROM events WHERE name = 'view' GROUP BY 1, 2 ORDER BY day DESC, views DESC;

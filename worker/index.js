@@ -18,7 +18,7 @@ const LEGACY = {
 
 // Short links for printed and shared material: anvailabs.com/expo -> /?src=expo (302, so they can be changed later)
 const SHORT = { '/expo': 'expo' };
-const EVENTS = ['land', 'call', 'email', 'whatsapp', 'cta', 'form_start'];
+const EVENTS = ['land', 'view', 'call', 'email', 'whatsapp', 'cta', 'form_start'];
 
 const CSP = [
   "default-src 'self'",
@@ -127,7 +127,7 @@ async function api(request, env, ctx, url) {
     const name = EVENTS.includes(b.name) ? b.name : '';
     if (!name) return json({ ok: false, error: 'bad' }, 400);
     const dayH = await ipHash(request, env, new Date().toISOString().slice(0, 10));
-    if (await recentCount(env, 'events', dayH, 10) >= 60) return json({ ok: true });   // drop floods quietly
+    if (await recentCount(env, 'events', dayH, 10) >= 300) return json({ ok: true });  // drop floods quietly; high because expo Wi-Fi and mobile networks share addresses
     const ua = request.headers.get('User-Agent') || '';
     await env.DB.prepare(
       'INSERT INTO events (name, target, page, src, referrer, device, geo_country, geo_city, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'

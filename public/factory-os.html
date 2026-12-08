@@ -971,6 +971,7 @@ try {
     track('land', '', ref === location.hostname ? '' : ref);
   }
 } catch (_) {}
+track('view');
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]');
   if (!a) return;

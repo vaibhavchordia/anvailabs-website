@@ -2,7 +2,7 @@
 CREATE TABLE IF NOT EXISTS events (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at  TEXT NOT NULL DEFAULT (datetime('now')),
-  name        TEXT NOT NULL,          -- land | call | email | whatsapp | cta | form_start
+  name        TEXT NOT NULL,          -- land (start of a visit) | view (every page) | call | email | whatsapp | cta | form_start
   target      TEXT,                   -- which button or link (e.g. "demo: Book a demo")
   page        TEXT,
   src         TEXT,                   -- ?src= / utm_source on the landing page (e.g. expo)

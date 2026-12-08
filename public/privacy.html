@@ -540,7 +540,7 @@ h1.sw .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wup
     <h3>What we collect</h3><p>When you fill in the contact form we receive your name, company, email, and anything else you choose to give: phone, country, the kind of company you are, what you need, your use case and how you heard about us. If you sign up for updates, we receive your email address.</p>
     <h3>Why we use it</h3><p>To reply to you, arrange a demo or a call, scope what you need, and send updates you asked for. We don't sell your details.</p>
     <h3>Updates by email</h3><p>If you sign up for updates, we use your email address only to send news about our products, releases and case studies.</p>
-    <h3>Measuring visits</h3><p>We count visits with Cloudflare Web Analytics, which doesn't use cookies or build profiles of visitors. Our own server also counts clicks on our phone, email, WhatsApp and demo buttons, and the start of each visit, with the page, the site you came from, your device type and your rough location (city), again without cookies; your browser remembers where you arrived from only until you close the tab. It keeps a one-way code made from your network address that changes every day, to stop abuse, and deletes these counts after 12 months. To stop spam, our forms use Cloudflare Turnstile, which checks that a person, not a bot, is sending the form.</p>
+    <h3>Measuring visits</h3><p>We count visits with Cloudflare Web Analytics, which doesn't use cookies or build profiles of visitors. Our own server also counts clicks on our phone, email, WhatsApp and demo buttons, and each page you open, with the page, the site you came from, your device type and your rough location (city), again without cookies; your browser remembers where you arrived from only until you close the tab. It keeps a one-way code made from your network address that changes every day, to stop abuse, and deletes these counts after 12 months. To stop spam, our forms use Cloudflare Turnstile, which checks that a person, not a bot, is sending the form.</p>
     <h3>Who sees it</h3><p>Our team, and the service providers that run this website and its database (Cloudflare) and our email (Google), only to run those services.</p>
     <h3>How long we keep it</h3><p>As long as we need it to work with you, or until you ask us to delete it.</p>
     <h3>Your choices</h3><p>Write to sales@anvailabs.com to see, correct or delete what we hold about you, or to stop updates. Every update email also lets you unsubscribe.</p>
@@ -833,6 +833,7 @@ try {
     track('land', '', ref === location.hostname ? '' : ref);
   }
 } catch (_) {}
+track('view');
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]');
   if (!a) return;
