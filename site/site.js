@@ -9,7 +9,7 @@ const RV = '.card,.shot,.steps li,.feat,.cell,.sst,.letters div,.cta,.trio a,.cm
 if (!reduce) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   $$(RV, main).forEach(el => {
-    if (el.closest('.hero-head') || el.closest('.sv')) return;
+    if (el.closest('.hero-head') || el.closest('.hv .copy') || el.closest('.sv')) return;
     el.classList.add('rv');
     const sib = el.parentElement ? [...el.parentElement.children].filter(c => c.matches(RV)) : [];
     el.style.setProperty('--d', Math.min(sib.indexOf(el), 5) * 0.08 + 's');
@@ -93,6 +93,23 @@ if (rc && !reduce) { let k = 0; setInterval(() => {
   st.forEach((s, i) => s.classList.toggle('on', i === Math.floor(k / 3) % 3));
 }, 1000); }
 const hv = $('#hv'); if (reduce && hv) { hv.removeAttribute('autoplay'); hv.pause(); }
+
+/* section videos: load and play only while on screen (and never with reduced motion) */
+const lv = $$('video[data-lazy]');
+if (lv.length && !reduce && 'IntersectionObserver' in window) {
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (v.dataset.full) return;
+    if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: '200px 0px' });
+  lv.forEach(v => vio.observe(v));
+}
+/* 'Watch the full run': swap the silent loop for the full video, with sound and controls */
+$$('[data-full]').forEach(btn => btn.addEventListener('click', () => {
+  const v = document.getElementById(btn.dataset.for); if (!v) return;
+  v.dataset.full = '1'; v.loop = false; v.muted = false; v.controls = true; v.src = btn.dataset.full;
+  v.play().catch(() => {}); $$(`[data-for="${btn.dataset.for}"]`).forEach(b => { b.hidden = true; });
+}));
 
 /* problem: Today / With Anvai */
 const seg = $('#seg'), cells = $('#cells'), segcap = $('#segcap');

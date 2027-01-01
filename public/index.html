@@ -28,7 +28,7 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/img/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="/img/hero-arms-poster.webp" as="image" type="image/webp" fetchpriority="high">
 
 <script type="application/ld+json">
 {
@@ -209,6 +209,67 @@ html:has(.menu[open]){overflow:hidden}
 .trio .ic svg{width:22px;height:22px}
 .trio b{display:block;font-weight:600;font-size:16px}
 .trio small{color:var(--slate);font-size:14px}
+/* hero with real footage (full-bleed) */
+.hero.hv{position:relative;overflow:hidden;padding:0}
+.hero.hv>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.hero.hv::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,17,32,.94) 0%,rgba(10,17,32,.74) 38%,rgba(10,17,32,.18) 75%,rgba(10,17,32,.12) 100%),linear-gradient(180deg,rgba(10,17,32,.5) 0%,rgba(10,17,32,0) 18%,rgba(10,17,32,0) 60%,rgba(10,17,32,.94) 100%)}
+.hero.hv>.wrap{position:relative;z-index:2;min-height:min(86vh,840px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(56px,9vw,120px);padding-bottom:clamp(28px,4vw,44px)}
+.hv .copy{max-width:760px;display:grid;gap:22px}
+.hv h1{max-width:15ch}
+.hv .cap{margin-top:0}
+.hv .trio{margin-top:clamp(28px,4vw,48px)}
+/* simulation beside the real run */
+.pair2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.254fr);gap:20px;margin-top:clamp(24px,3.5vw,40px)}
+.pair2 figure{margin:0}
+.pair2 video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;background:#05080f;border:1px solid var(--line)}
+.pair2 .wide video{aspect-ratio:1280/574}
+.pair2 figcaption{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:12px;font-size:15px;color:var(--slate)}
+.pair2 figcaption b{color:var(--text);font-weight:600;flex:none}
+@media(max-width:760px){.pair2{grid-template-columns:1fr}}
+@media(max-width:640px){.hero.hv>video{position:relative;inset:auto;height:auto;aspect-ratio:2/1;object-position:55% 50%;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}.hero.hv::before{display:none}.hero.hv>.wrap{min-height:0;padding-top:4px}}
+/* use case: test-tube sorting */
+.uc{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ucv video{width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:#05080f;display:block}
+.ucv .btn{margin-top:14px}
+.ucm{position:relative}
+.ucv [hidden]{display:none!important}
+.ucplay{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:1.5px solid rgba(46,212,237,.9);background:rgba(10,17,32,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 40px -10px rgba(46,212,237,.55);transition:transform .2s ease,background .2s ease}
+.ucplay svg{width:26px;height:26px;fill:#fff;margin-left:4px}
+.ucplay:hover{transform:scale(1.06);background:rgba(14,116,144,.85)}
+.ucplay:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+@media(max-width:520px){.ucplay{width:58px;height:58px;margin:-29px 0 0 -29px}.ucplay svg{width:22px;height:22px}}
+.ucsteps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.ucsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px}
+.ucsteps li::before{counter-increment:s;content:"0" counter(s);font:500 14px/1.6 var(--mono);color:var(--cyan);grid-row:span 2}
+.ucsteps b{font-weight:600}
+.ucsteps span{color:var(--slate)}
+.ucnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.ucnums div{padding:18px 20px;border-radius:14px;background:rgba(20,32,54,.7);border:1px solid var(--line)}
+.ucnums strong{display:block;font:500 clamp(26px,3vw,38px)/1.1 var(--mono);color:var(--text);letter-spacing:-.02em}
+.ucnums span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--slate)}
+.ucfoot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:22px}
+@media(max-width:980px){.uc{grid-template-columns:1fr}}
+@media(max-width:640px){.ucnums{grid-template-columns:repeat(2,minmax(0,1fr))}.ucnums div{padding:14px 16px}}
+/* platform rows (home): one product per row, real footage */
+.prow{display:grid;gap:clamp(48px,7vw,104px);margin-top:clamp(36px,5vw,64px)}
+.pr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center}
+.pr.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.pr.rev .pm{order:2}
+.pm{margin:0;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#05080f;box-shadow:0 30px 80px -40px rgba(46,212,237,.32)}
+.pm video,.pm img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.pbar{display:flex;align-items:center;gap:10px;padding:11px 16px;background:#0d1628;border-bottom:1px solid var(--line);font:500 12px/1 var(--mono);color:#dbe4ef;letter-spacing:.02em}
+.pbar i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(46,212,237,.18);flex:none}
+.pbar span{margin-left:auto;color:var(--slate)}
+.pbar b,.pbar span{white-space:nowrap;font-weight:500}
+@media(max-width:520px){.pbar span{display:none}}
+.pm .kb{overflow:hidden}
+.pm .kb img{animation:kb 18s ease-in-out infinite alternate;transform-origin:30% 60%}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-2%,-3%)}}
+@media (prefers-reduced-motion:reduce){.pm .kb img{animation:none}}
+.pr h3{font-size:clamp(26px,2.6vw,36px);margin:0}
+.pr .stack{gap:16px}
+.pr .btns{margin-top:4px}
+@media(max-width:980px){.pr,.pr.rev{grid-template-columns:1fr;gap:22px}.pr.rev .pm{order:0}}
 /* sections */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .split.rev{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
@@ -534,35 +595,29 @@ h1.sw .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wup
 </header>
 
 <main>
-  <section class="hero"><div class="wrap">
-    <div class="hero-head">
+  <section class="hero hv"><video id="hv" autoplay muted loop playsinline preload="auto" poster="img/hero-arms-poster.webp" aria-hidden="true"><source src="img/hero-arms.mp4" type="video/mp4"></video><div class="wrap">
+    <div class="copy">
       <div><div class="kicker">Physical AI platform for robot cells</div><h1 class="sw">Plan, deploy and measure robot cells on one platform.</h1></div>
-      <div class="side">
-        <p class="lead muted"><strong style="color:#fff">Vision built in.</strong> Plan cells in simulation, deploy them with little or no code, and see every cell in one view.</p>
-        <div class="btns"><a class="btn pri" href="/contact#demo">Book a demo <svg><use href="#i-arrow"/></svg></a><a class="btn sec" href="/contact#partner">Become a partner</a></div>
-      </div>
+      <p class="lead muted"><strong style="color:#fff">Vision built in.</strong> Plan cells in simulation, deploy them with little or no code, and see every cell in one view.</p>
+      <div class="btns"><a class="btn pri" href="/contact#demo">Book a demo <svg><use href="#i-arrow"/></svg></a><a class="btn sec" href="/contact#partner">Become a partner</a></div>
+      <p class="cap">Real run at an expo: two robots from two makers on one platform.</p>
     </div>
-    <div class="vps" id="vps"><div class="vp" id="vp">
-      <video id="hv" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.webp"><source src="img/hero.mp4" type="video/mp4"></video>
-      <div class="hud" aria-hidden="true">
-        <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
-        <div class="chipL"><b></b>CELL 01 · LIVE</div>
-        <div class="stages"><span class="on">Plan</span><span>Deploy</span><span>Measure</span></div>
-        <div class="read">
-          <div><em>CYCLE TIME</em><strong id="rc">11.2 s</strong></div>
-          <div><em>INSPECTION PASS</em><strong id="rp">98.6%</strong></div>
-          <div class="hidem"><em>DEVICES</em><strong>2 robots · 2 cameras · 2 grippers</strong></div>
-          <div class="hidem"><em>VISION</em><strong>calibrated · 21 tubes found</strong></div>
-        </div>
-        <i class="scan"></i>
-      </div>
-    </div></div>
-    <p class="cap">A cell planned in Anvai Studio, rendered<span class="mob">: 2 robots, 2 cameras, 2 grippers</span>. Readouts are illustrative. <span class="hint-fine">Move your pointer over it.</span></p>
     <div class="trio">
       <a href="/studio"><span class="ic"><svg><use href="#i-cube"/></svg></span><span><b>Plan · Anvai Studio</b><small>Simulate before you build.</small></span></a>
       <a href="/factory-os"><span class="ic"><svg><use href="#i-grid"/></svg></span><span><b>Deploy · Anvai Factory OS</b><small>Many robots. One platform.</small></span></a>
       <a href="/analytics"><span class="ic"><svg><use href="#i-pulse"/></svg></span><span><b>Measure · Anvai Analytics</b><small>Every cell. One view.</small></span></a>
     </div>
+  </div></section>
+
+  <section class="band tight"><div class="wrap">
+    <div class="kicker">From simulation to the real cell</div>
+    <h2>Plan it in simulation. Run it on real robots.</h2>
+    <p class="lead muted" style="margin-top:16px">Try the cell in Anvai Studio first, so problems show up on screen, not on the floor. Then run it with Anvai Factory OS.</p>
+    <div class="pair2">
+      <figure><video data-lazy muted loop playsinline preload="none" poster="img/studio-sim-poster.webp" data-src="img/studio-sim.mp4" aria-label="Anvai Studio simulating two robots sorting tubes"></video><figcaption><b>Anvai Studio</b><span>Simulation · two robots sorting tubes</span></figcaption></figure>
+      <figure class="wide"><video data-lazy muted loop playsinline preload="none" poster="img/fos-two-arms-poster.webp" data-src="img/fos-two-arms.mp4" aria-label="Two real robots running with Anvai Factory OS, with a close view of each arm's camera"></video><figcaption><b>Anvai Factory OS</b><span>Real run · two robots, two makers</span></figcaption></figure>
+    </div>
+    <p class="cap">The simulation and the real run show similar two-robot cells, not the same one.</p>
   </div></section>
 
   <section class="band light"><div class="wrap">
@@ -587,19 +642,46 @@ h1.sw .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wup
     <div class="kicker">The platform</div>
     <h2>Three products. One platform.</h2>
     <p class="lead muted" style="margin-top:16px">Plan and simulate in Studio. Deploy with Factory OS. Monitor and measure with Analytics.</p>
-    <div class="scrolly" id="scrolly">
-      <div class="sx" id="sx">
-        <article class="sst on" data-i="0"><img class="m" src="img/studio-sim.webp" alt="Anvai Studio simulating a two-robot tube sorting cell" loading="lazy" width="1560" height="750" style="--pos:40% 50%"><div class="stage">Plan <span>· Anvai Studio</span></div><h3>Simulate before you build.</h3><p class="muted">Plan the cell and try the job in simulation first, so problems show up on screen, not on the floor.</p><div class="btns"><a class="btn sec" href="/contact#studio">Schedule a call to know more</a></div></article>
-        <article class="sst" data-i="1"><img class="m" src="img/fos-run.webp" alt="Anvai Factory OS running the workflow on two physical robots" loading="lazy" width="1560" height="750" style="--pos:52% 50%"><div class="stage">Deploy <span>· Anvai Factory OS</span></div><h3>Many robots. One platform.</h3><p class="muted">Bring robots, cameras and grippers onto one networked platform. Describe the job, plan the workflow, and run it on real robots. Built for system integrators and robot makers.</p><div class="btns"><a class="btn sec" href="/factory-os">Explore Factory OS <svg><use href="#i-arrow"/></svg></a></div></article>
-        <article class="sst" data-i="2"><img class="m" src="img/analytics.webp" alt="Anvai Analytics with cell 03 flagged for a rising cycle time" loading="lazy" width="1560" height="750" style="--pos:62% 50%"><div class="stage">Measure <span>· Anvai Analytics</span></div><h3>Every cell. One view.</h3><p class="muted">Live alerts the moment a cell slips: cycle time, errors, stops.</p><div class="btns"><a class="btn sec" href="/analytics">Explore Analytics <svg><use href="#i-arrow"/></svg></a></div></article>
+    <div class="prow">
+      <div class="pr">
+        <figure class="pm"><div class="pbar"><i></i><b>Anvai Studio</b><span>3D scene</span></div><video data-lazy muted loop playsinline preload="none" poster="img/plan-studio-poster.webp" data-src="img/plan-studio.mp4" aria-label="Anvai Studio: a robot moving tubes from rack to rack in the 3D scene"></video></figure>
+        <div class="stack"><div class="stage">Plan <span>· Anvai Studio</span></div><h3>Simulate before you build.</h3><p class="muted">Add the robot, gripper, camera and racks, then run the job in 3D. Problems show up on screen, not on the floor.</p><div class="btns"><a class="btn sec" href="/contact#studio">Schedule a call to know more</a></div></div>
       </div>
-      <div class="sv"><div class="svs">
-        <div class="trk" id="trk"><span class="on">Plan</span><i></i><span>Deploy</span><i></i><span>Measure</span></div>
-        <div class="screens"><img data-i="0" class="on" src="img/studio-sim.webp" alt="Anvai Studio simulating a two-robot tube sorting cell" loading="lazy" width="1560" height="750"><img data-i="1" class="" src="img/fos-run.webp" alt="Anvai Factory OS running the workflow on two physical robots" loading="lazy" width="1560" height="750"><img data-i="2" class="" src="img/analytics.webp" alt="Anvai Analytics with cell 03 flagged for a rising cycle time" loading="lazy" width="1560" height="750"></div>
-        <div class="prog"><i id="sprog"></i></div>
-      </div></div>
+      <div class="pr rev">
+        <figure class="pm"><div class="pbar"><i></i><b>Anvai Factory OS</b><span>Vision · real run</span></div><video data-lazy muted loop playsinline preload="none" poster="img/deploy-run-poster.webp" data-src="img/deploy-run.mp4" aria-label="Anvai Factory OS vision finds racks, tubes and empty slots and turns a slot into a robot target, then a real robot sorts the tubes, shown from the cell camera and the robot camera"></video></figure>
+        <div class="stack"><div class="stage">Deploy <span>· Anvai Factory OS</span></div><h3>Many robots. One platform.</h3><p class="muted">Bring robots, cameras and grippers onto one platform. Vision finds every part and turns it into a robot target, then Factory OS runs the job on real robots. Built for system integrators and robot makers.</p><div class="btns"><a class="btn sec" href="/factory-os">Explore Factory OS <svg><use href="#i-arrow"/></svg></a></div></div>
+      </div>
+      <div class="pr">
+        <figure class="pm"><div class="pbar"><i></i><b>Anvai Analytics</b><span>Sample data</span></div><div class="kb"><img src="img/measure-analytics.webp" alt="Anvai Analytics fleet view with sample data: service intervals and fleet health" loading="lazy" width="1280" height="720"></div></figure>
+        <div class="stack"><div class="stage">Measure <span>· Anvai Analytics</span></div><h3>Every cell. One view.</h3><p class="muted">Health, service intervals and alerts for every machine, in one view.</p><div class="btns"><a class="btn sec" href="/analytics">Explore Analytics <svg><use href="#i-arrow"/></svg></a></div></div>
+      </div>
     </div>
-    <div class="dots" id="sdots"><button type="button" aria-label="Plan" class="on"><i></i></button><button type="button" aria-label="Deploy"><i></i></button><button type="button" aria-label="Measure"><i></i></button></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="uc">
+      <div class="stack">
+        <div class="kicker">Use case · Test-tube sorting</div>
+        <h2>Picked by vision, not by fixed coordinates.</h2>
+        <p class="lead muted">The camera finds every rack, tube and empty slot. The operator clicks a tube, then a slot, and Factory OS plans every move. No coordinates typed in.</p>
+        <ol class="ucsteps">
+          <li><b>See</b><span>A live view of both racks, inside Factory OS.</span></li>
+          <li><b>Find</b><span>Each rack, tube and empty slot becomes a robot target, with a confidence score and a position in millimetres.</span></li>
+          <li><b>Pair</b><span>Click a tube, then its slot, on the live image.</span></li>
+          <li><b>Run</b><span>The robot moves each tube, and every cycle is logged.</span></li>
+        </ol>
+      </div>
+      <figure class="ucv" style="margin:0"><div class="ucm"><video id="ucv" playsinline preload="none" poster="img/tube-run-complete.webp" aria-label="The finished real run: all 8 tubes placed in 45.6 seconds, with the cycle time of each tube"></video>
+        <button class="ucplay" type="button" data-full="img/tube-sorting.mp4" data-for="ucv" aria-label="Play the full run, 1 minute, with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
+        <button class="btn sec" type="button" data-full="img/tube-sorting.mp4" data-for="ucv">Watch the full run, 1 min <svg><use href="#i-arrow"/></svg></button></figure>
+    </div>
+    <div class="ucnums">
+      <div><strong>8 / 8</strong><span>tubes placed first time, no retries</span></div>
+      <div><strong>45.6 s</strong><span>for all 8 tubes, rack to rack</span></div>
+      <div><strong>5.7 s</strong><span>average cycle per tube</span></div>
+      <div><strong>≈630</strong><span>tubes an hour at this cycle time</span></div>
+    </div>
+    <div class="ucfoot"><p class="cap" style="margin:0">Measured on one real run of the cell shown: one 6-axis cobot and one overhead camera.</p><a class="btn pri" href="/contact#demo">Book a demo <svg><use href="#i-arrow"/></svg></a></div>
   </div></section>
 
   <section class="band light"><div class="wrap">
@@ -653,7 +735,7 @@ const RV = '.card,.shot,.steps li,.feat,.cell,.sst,.letters div,.cta,.trio a,.cm
 if (!reduce) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   $$(RV, main).forEach(el => {
-    if (el.closest('.hero-head') || el.closest('.sv')) return;
+    if (el.closest('.hero-head') || el.closest('.hv .copy') || el.closest('.sv')) return;
     el.classList.add('rv');
     const sib = el.parentElement ? [...el.parentElement.children].filter(c => c.matches(RV)) : [];
     el.style.setProperty('--d', Math.min(sib.indexOf(el), 5) * 0.08 + 's');
@@ -737,6 +819,23 @@ if (rc && !reduce) { let k = 0; setInterval(() => {
   st.forEach((s, i) => s.classList.toggle('on', i === Math.floor(k / 3) % 3));
 }, 1000); }
 const hv = $('#hv'); if (reduce && hv) { hv.removeAttribute('autoplay'); hv.pause(); }
+
+/* section videos: load and play only while on screen (and never with reduced motion) */
+const lv = $$('video[data-lazy]');
+if (lv.length && !reduce && 'IntersectionObserver' in window) {
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (v.dataset.full) return;
+    if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: '200px 0px' });
+  lv.forEach(v => vio.observe(v));
+}
+/* 'Watch the full run': swap the silent loop for the full video, with sound and controls */
+$$('[data-full]').forEach(btn => btn.addEventListener('click', () => {
+  const v = document.getElementById(btn.dataset.for); if (!v) return;
+  v.dataset.full = '1'; v.loop = false; v.muted = false; v.controls = true; v.src = btn.dataset.full;
+  v.play().catch(() => {}); $$(`[data-for="${btn.dataset.for}"]`).forEach(b => { b.hidden = true; });
+}));
 
 /* problem: Today / With Anvai */
 const seg = $('#seg'), cells = $('#cells'), segcap = $('#segcap');
