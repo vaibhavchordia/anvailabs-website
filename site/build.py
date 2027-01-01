@@ -12,6 +12,7 @@ CHAT = os.environ.get('CHAT', '0') == '1'        # Ask Anvai widget: off for lau
 SRC = open(os.path.join(HERE, 'src.html')).read()
 BASE = 'https://anvailabs.com'
 TODAY = datetime.date.today().isoformat()
+PRIVACY_UPDATED = '8 December 2026'   # date of the last real change to the privacy text; change it only when the text changes
 
 css = SRC[SRC.index('<style>') + 7: SRC.index('</style>')]
 css = css.replace('[data-page]{display:none}\n[data-page].on{display:block;animation:fade .45s ease}', 'main{display:block;animation:fade .45s ease}')
@@ -231,7 +232,7 @@ def body_for(p):
                 priv = re.sub(r'<h3>Questions to our assistant</h3><p>.*?</p>\s*', '', priv, flags=re.S)
                 priv = priv.replace('(Cloudflare), our email (Google), and the assistant\'s AI model,', '(Cloudflare) and our email (Google),').replace(' Assistant questions are kept for up to 12 months.', '')
             b = b[:i0] + priv.replace('<h3>Measuring visits</h3>', upd + '<h3>Measuring visits</h3>') + '\n    ' + b[i1:]
-            b = re.sub(r'<p class="note">Updated [^<]*</p>', f'<p class="note">Updated {datetime.date.today():%-d %B %Y}.</p>', b)
+            b = re.sub(r'<p class="note">Updated [^<]*</p>', f'<p class="note">Updated {PRIVACY_UPDATED}.</p>', b)
     if p == 'contact' and PROD:
         b = b.replace('<button class="btn pri" type="submit" style="justify-self:start;min-width:160px">Send</button>',
                       CONTACT_EXTRA + '<button class="btn pri" type="submit" style="justify-self:start;min-width:160px">Send</button>')
@@ -295,7 +296,7 @@ PRIVACY_LIVE = '''<h3>What we collect</h3><p>When you fill in the contact form w
 
 
 
-HERO_PRELOAD = ('<link rel="preload" href="/img/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">\n'
+HERO_PRELOAD = ('<link rel="preload" href="/img/hero-arms-poster.webp" as="image" type="image/webp" fetchpriority="high">\n'
                 if PROD else '')
 
 
